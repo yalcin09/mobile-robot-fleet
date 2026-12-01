@@ -1,0 +1,39 @@
+%YAML:1.0
+# Stereo IR kameraların iç/dış parametreleri (RealSense D455 geometrisi).
+# T_cam_imu: IMU frame'indeki noktayı kamera (optik) frame'ine taşır, T_cam_imu = [R^T | -R^T t]
+#   IMU base_footprint'te (0, 0, 0.198)
+#   sol optik  (0.725,  0.0475, 0.338) -> IMU'ya göre t = (0.725,  0.0475, 0.14)
+#   sağ optik  (0.725, -0.0475, 0.338) -> IMU'ya göre t = (0.725, -0.0475, 0.14)
+#   R_imu_cam = [[0,0,1],[-1,0,0],[0,-1,0]]  (optik: z ileri, x sağ, y aşağı)
+# İç parametreler: 87° FOV, 640 px -> fx = 320 / tan(43.5°) = 337.21
+# Görüntüler stereo_sync üzerinden geliyor (sadece damgası tam eşleşen çiftler).
+# rostopic değerleri launch'ta robot ad alanına göre yeniden yazılıyor.
+
+cam0:
+  T_cam_imu:
+    - [0.0, -1.0, 0.0, 0.0475]
+    - [0.0, 0.0, -1.0, 0.14]
+    - [1.0, 0.0, 0.0, -0.725]
+    - [0.0, 0.0, 0.0, 1.0]
+  cam_overlaps: [1]
+  camera_model: pinhole
+  distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+  distortion_model: radtan
+  intrinsics: [337.2109, 337.2109, 320.0, 240.0]
+  resolution: [640, 480]
+  rostopic: /camera/stereo/left
+  timeshift_cam_imu: 0.0
+cam1:
+  T_cam_imu:
+    - [0.0, -1.0, 0.0, -0.0475]
+    - [0.0, 0.0, -1.0, 0.14]
+    - [1.0, 0.0, 0.0, -0.725]
+    - [0.0, 0.0, 0.0, 1.0]
+  cam_overlaps: [0]
+  camera_model: pinhole
+  distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+  distortion_model: radtan
+  intrinsics: [337.2109, 337.2109, 320.0, 240.0]
+  resolution: [640, 480]
+  rostopic: /camera/stereo/right
+  timeshift_cam_imu: 0.0

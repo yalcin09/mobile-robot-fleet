@@ -1,0 +1,61 @@
+# Marker Harita Konfigürasyonu — cleaning_robot_world.sdf ile eşleşir
+# orientation: normalize edilmiş quaternion [qx, qy, qz, qw]
+#   yaw=π   (−X yönüne bakıyor): [0, 0, 1, 0]
+#   yaw=−π/2 (−Y yönüne bakıyor): [0, 0, -0.7071, 0.7071]
+
+markers:
+  # ID 0: Koridor kuzey duvarı — x=6, y=1, z=0.6
+  # Robota bakıyor (−Y yönü)
+  - id: 0
+    position: [6.0, 1.0, 0.6]
+    orientation: [0.0, 0.0, -0.7071, 0.7071]
+    size: 0.3
+
+  # ID 1: Koridor kuzey duvarı sonu — x=10, y=1, z=0.6
+  # −Y yönüne bakıyor (M0'dan sonra, salona girmeden önce)
+  - id: 1
+    position: [10.0, 1.0, 0.6]
+    orientation: [0.0, 0.0, -0.7071, 0.7071]
+    size: 0.3
+
+  # ID 2: Salon doğu duvarı — x=20, y=0, z=0.6
+  # −X yönüne bakıyor (robot salona girince görür)
+  - id: 2
+    position: [20.0, 0.0, 0.6]
+    orientation: [0.0, 0.0, 1.0, 0.0]
+    size: 0.3
+
+  # ID 3: Salon kuzey duvarı — x=17.5, y=4, z=0.6 (gap'ten uzak, salon_north_wall_east üzerinde)
+  # −Y yönüne bakıyor
+  - id: 3
+    position: [17.5, 4.0, 0.6]
+    orientation: [0.0, 0.0, -0.7071, 0.7071]
+    size: 0.3
+
+  # ID 4: Şarj istasyonu arka duvarı — x=20, y=-5, z=0.6
+  # −X yönüne bakıyor (hassas yanaşma için)
+  - id: 4
+    position: [20.0, -5.0, 0.6]
+    orientation: [0.0, 0.0, 1.0, 0.0]
+    size: 0.3
+
+  # ID 5: Kuzey koridor doğu duvarı — x=16.1, y=8, z=0.6
+  # −X yönüne bakıyor (koridor ortasında referans)
+  - id: 5
+    position: [16.1, 8.0, 0.6]
+    orientation: [0.0, 0.0, 1.0, 0.0]
+    size: 0.3
+
+  # ID 6: Oda B kuzey duvarı — x=15, y=20, z=0.6
+  # −Y yönüne bakıyor
+  - id: 6
+    position: [15.0, 20.0, 0.6]
+    orientation: [0.0, 0.0, -0.7071, 0.7071]
+    size: 0.3
+
+  # ID 7: Oda B doğu duvarı — x=20, y=16, z=0.6
+  # −X yönüne bakıyor
+  - id: 7
+    position: [20.0, 16.0, 0.6]
+    orientation: [0.0, 0.0, 1.0, 0.0]
+    size: 0.3

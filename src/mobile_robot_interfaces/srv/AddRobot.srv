@@ -1,0 +1,7 @@
+# name boşsa otomatik verilir; spawn_node boşsa boş bir park yeri seçilir.
+string name
+string spawn_node
+---
+bool ok
+string name
+string message

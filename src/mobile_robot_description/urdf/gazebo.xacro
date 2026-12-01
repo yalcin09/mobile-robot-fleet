@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<!--
+  Sadece simülasyonda kullanılan kısımlar: sürtünme, renkler, Gazebo sistem pluginleri.
+
+  Not: DiffDrive plugininin kendi odometrisini ve TF'ini kullanmıyorum. Odometri
+  gerçek robottaki gibi joint_states -> wheel_odometry -> EKF zincirinden geliyor.
+  OdometryPublisher sadece ground truth için (/ground_truth_odom), değerlendirmede kullanılıyor.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <gazebo reference="base_link"><material>Gazebo/Blue</material></gazebo>
+  <gazebo reference="outerBodyLink"><material>Gazebo/Red</material></gazebo>
+  <gazebo reference="trayLink"><material>Gazebo/Blue</material></gazebo>
+
+  <!-- Poliüretan tekerlek - beton zemin -->
+  <xacro:macro name="drive_wheel_contact" params="link">
+    <gazebo reference="${link}">
+      <material>Gazebo/Black</material>
+      <mu1>1.0</mu1>
+      <mu2>1.0</mu2>
+      <kp>1000000.0</kp>
+      <kd>100.0</kd>
+      <minDepth>0.001</minDepth>
+      <maxVel>1.0</maxVel>
+    </gazebo>
+  </xacro:macro>
+  <xacro:drive_wheel_contact link="leftWheelLink"/>
+  <xacro:drive_wheel_contact link="rightWheelLink"/>
+
+  <xacro:macro name="caster_contact" params="link">
+    <gazebo reference="${link}">
+      <material>Gazebo/Grey</material>
+      <mu1>0.01</mu1>
+      <mu2>0.01</mu2>
+      <kp>100000.0</kp>
+      <kd>10.0</kd>
+      <minDepth>0.001</minDepth>
+      <maxVel>5.0</maxVel>
+    </gazebo>
+  </xacro:macro>
+  <xacro:caster_contact link="frontCasterLink"/>
+  <xacro:caster_contact link="backCasterLink"/>
+
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>leftWheelJoint</left_joint>
+      <right_joint>rightWheelJoint</right_joint>
+      <wheel_separation>${wheel_separation}</wheel_separation>
+      <wheel_radius>${wheel_radius}</wheel_radius>
+      <topic>${ns}cmd_vel</topic>
+      <!-- kendi odom/tf'ini kullanılmayan topic'lere yönlendiriyorum -->
+      <odom_topic>${ns}diff_drive/odom_unused</odom_topic>
+      <tf_topic>${ns}diff_drive/tf_unused</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <min_linear_acceleration>-1.0</min_linear_acceleration>
+      <max_angular_acceleration>2.0</max_angular_acceleration>
+      <min_angular_acceleration>-2.0</min_angular_acceleration>
+      <max_linear_velocity>1.2</max_linear_velocity>
+      <min_linear_velocity>-0.5</min_linear_velocity>
+      <max_angular_velocity>1.5</max_angular_velocity>
+      <min_angular_velocity>-1.5</min_angular_velocity>
+    </plugin>
+
+    <!-- 50 Hz yeterli (tekerlek odometrisi o hızda yayınlıyor); varsayılan her fizik
+         adımında yayınlıyor ve Python node'larını boşuna yoruyordu -->
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>${ns}joint_states</topic>
+      <update_rate>50</update_rate>
+      <joint_name>leftWheelJoint</joint_name>
+      <joint_name>rightWheelJoint</joint_name>
+      <joint_name>trayJoint</joint_name>
+    </plugin>
+
+    <!-- Ground truth (sadece değerlendirme için) -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>${ns}ground_truth/odom</odom_topic>
+      <tf_topic>${ns}ground_truth/tf_unused</tf_topic>
+      <dimensions>2</dimensions>
+    </plugin>
+
+    <!-- Tepsi konum kontrolü: tray_cmd (m) kadar kaldır. Kuvvetle itmek yerine
+         istenen yüksekliğe gidiyor; yük sehpasının raylarından tam kaldırma payı kadar. -->
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>trayJoint</joint_name>
+      <topic>${ns}tray_cmd</topic>
+      <p_gain>3000</p_gain>
+      <i_gain>200</i_gain>
+      <d_gain>300</d_gain>
+      <i_max>200</i_max>
+      <i_min>-200</i_min>
+      <cmd_max>800</cmd_max>
+      <cmd_min>-800</cmd_min>
+      <initial_position>0.0</initial_position>
+    </plugin>
+  </gazebo>
+
+</robot>

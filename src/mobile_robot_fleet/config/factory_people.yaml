@@ -1,0 +1,129 @@
+# Simde sahada yürüyen işçiler ve şeride düşen engeller (sim_people.py).
+# Güzergahlar şeritleri sadece yaya geçitlerinden (x = -28, 6, 22) geçiyor.
+#
+# people:  path üzerinde gidip geliyor (ping-pong); her uçta pause [min, max] s bekliyor.
+#          Güzergahlar raf, konveyör ve çit aralarındaki koridorlardan seçildi.
+# obstacles: appear s (sim) sonra konuyor, duration s sonra kaldırılıyor (0: kalıcı).
+
+people:
+  - name: isci_depo_kabul
+    speed: 1.1
+    pause: [6, 15]
+    path: [[-28, 9.0], [-28, 4.5], [-28, -4.5], [-28, -12.5], [-30, -13.5]]
+  - name: isci_sevk_uretim
+    speed: 1.0
+    pause: [8, 20]
+    path: [[22, 12.5], [22, 4.5], [22, -4.5], [22, -18]]
+  - name: isci_park
+    speed: 1.2
+    pause: [5, 12]
+    path: [[6, 9], [6, 4.5], [6, -4.5], [6, -9]]
+  - name: isci_hat
+    speed: 0.9
+    pause: [10, 25]
+    path: [[14, -9.6], [14, -20.5]]
+  - name: isci_depo_ici
+    speed: 1.0
+    pause: [6, 18]
+    path: [[-30, 19.5], [-30, 9.0], [-26, 9.0], [-26, 19.5]]
+
+  # Kurala uymayan işçi: şeritleri yaya geçidi olmayan yerden, kestirmeden geçiyor.
+  # Robot onu lidarda görüp durmalı; geçit dışında olduğu için robot yavaşlamıyor.
+  - name: isci_kestirme
+    speed: 1.3
+    pause: [10, 30]
+    path: [[14, 9.5], [14, 0.0], [14, -5.5]]
+
+obstacles:
+  # A şeridine (doğuya akan) düşmüş palet: kuzey tarafından dolaşılabilir
+  - name: dusen_palet
+    x: -14.0
+    y: 2.0
+    size: [1.0, 1.2, 0.7]
+    appear: 90
+    duration: 0
+
+# Yürüyüş ağı: rastgele dolaşan işçiler (wanderers) bu ağda kavşaktan kavşağa
+# rastgele yön seçerek yürüyor. Noktalar raf, sehpa, konveyör ve çit aralarında.
+# Şeritleri kesen kenarlar: yaya geçitleri (x = -28, 6, 22) ve kestirmeler
+# (x = -14, 30): kestirmede robotlar yavaşlamıyor, insanı görünce duruyor.
+walkways:
+  nodes:
+    # kuzey sıra (depo ve sevkiyat önü, sehpa panolarının arkası)
+    N1: [-34, 9.2]
+    N2: [-28, 9.2]
+    N3: [-24, 9.8]
+    N4: [-20, 9.2]
+    N5: [-14, 9.2]
+    N6: [-4.5, 9.8]
+    N7: [6, 10.0]
+    N8: [14, 10.0]
+    N9: [22, 10.0]
+    N10: [30, 10.0]
+    N11: [37, 10.0]
+    # raf arası koridorlar ve rampa kapıları
+    R1: [-32, 18.5]
+    R2: [-24, 18.5]
+    R3: [-16, 18.5]
+    R4: [-8, 18.5]
+    D1: [14, 17.0]
+    D2: [30, 17.0]
+    # güney sıra (mal kabul, park arkası, üretim önü)
+    S1: [-34, -11.0]
+    S2: [-28, -11.0]
+    S3: [-21, -11.2]
+    S4: [-14, -11.2]
+    S5: [-4, -11.2]
+    S6: [6, -9.8]
+    S7: [14, -9.8]
+    S8: [22, -9.8]
+    S9: [30, -9.8]
+    S10: [38, -9.8]
+    # üretim hatları arası
+    U1: [14, -20.5]
+    U2: [22, -20.0]
+    U3: [30, -20.0]
+    K1: [-34, -19.5]
+  edges:
+    - [N1, N2]
+    - [N2, N3]
+    - [N3, N4]
+    - [N4, N5]
+    - [N5, N6]
+    - [N6, N7]
+    - [N7, N8]
+    - [N8, N9]
+    - [N9, N10]
+    - [N10, N11]
+    - [N1, R1]
+    - [N3, R2]
+    - [N4, R3]
+    - [N6, R4]
+    - [N8, D1]
+    - [N10, D2]
+    - [S1, S2]
+    - [S2, S3]
+    - [S3, S4]
+    - [S4, S5]
+    - [S5, S6]
+    - [S6, S7]
+    - [S7, S8]
+    - [S8, S9]
+    - [S9, S10]
+    - [S1, K1]
+    - [S7, U1]
+    - [S8, U2]
+    - [S9, U3]
+    # şerit geçişleri: yaya geçidi
+    - [N2, S2]
+    - [N7, S6]
+    - [N9, S8]
+    # şerit geçişleri: kestirme (kurala uymayan)
+    - [N5, S4]
+    - [N10, S9]
+
+wanderers:
+  count: 8
+  speed: [0.8, 1.4]          # m/s, her işçiye rastgele
+  pause_prob: 0.35           # kavşakta durma olasılığı
+  pause: [2, 15]             # s

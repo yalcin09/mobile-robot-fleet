@@ -1,0 +1,358 @@
+<?xml version="1.0"?>
+<!--
+  Gövde, tekerlekler, sarhoş tekerlekler (caster), dış kabuk ve tepsi.
+  Kütle/atalet değerleri SolidWorks export'undan geliyor, elle değiştirmedim.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <link name="base_footprint"/>
+
+  <!-- base_footprint zemin seviyesinde olmalı. base_link zeminden
+       (tekerlek yarıçapı - tekerlek ekseni yüksekliği) kadar yukarıda. -->
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${wheel_radius - wheel_z}" rpy="0 0 0"/>
+  </joint>
+
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-5.6012E-06 -2.2204E-16 0.042753"
+        rpy="0 0 0" />
+      <mass
+        value="35.6" />
+      <inertia
+        ixx="1.8217"
+        ixy="-9.2827E-16"
+        ixz="-1.2537E-05"
+        iyy="4.1378"
+        iyz="-4.2401E-15"
+        izz="5.2895" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mobile_robot_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mobile_robot_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="leftWheelLink">
+
+    <inertial>
+      <origin xyz="3.8308E-13 1.763E-13 1.1203E-07" rpy="0 0 0" />
+      <mass value="9.0457" />
+      <inertia ixx="0.063134" ixy="-2.9772E-11" ixz="-7.331E-14"
+                              iyy="0.063134"    iyz="1.2811E-14"
+                                                izz="0.12097" />
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mobile_robot_description/meshes/leftWheelLink.STL" />
+      </geometry>
+      <material
+        name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+
+    <collision>
+      <!-- Tekerlekte mesh yerine silindir: mesh temasta titreşim yapıyor, odometriyi bozuyor -->
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_width}" />
+      </geometry>
+    </collision>
+
+  </link>
+
+  <joint name="leftWheelJoint" type="continuous">
+    <origin xyz="0 ${wheel_separation/2} ${wheel_z}" rpy="${pi/2} 0 0" />
+    <parent link="base_link" />
+    <child link="leftWheelLink" />
+    <axis xyz="0 0 -1" />
+    <limit effort="10000" velocity="100" />
+    <dynamics friction="0.1" />
+  </joint>
+
+  <link name="rightWheelLink">
+
+    <inertial>
+      <origin xyz="-8.5487E-14 -4.1323E-13 -1.1203E-07" rpy="0 0 0" />
+      <mass value="9.0457" />
+      <inertia ixx="0.063134" ixy="-2.941E-11" ixz="2.9021E-14"
+                              iyy="0.063134"   iyz="-6.8537E-14"
+                                               izz="0.12097" />
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mobile_robot_description/meshes/rightWheelLink.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+
+    <collision>
+      <!-- Tekerlekte mesh yerine silindir: mesh temasta titreşim yapıyor, odometriyi bozuyor -->
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_width}" />
+      </geometry>
+    </collision>
+
+  </link>
+
+  <joint name="rightWheelJoint" type="continuous">
+    <origin xyz="0 ${-wheel_separation/2} ${wheel_z}" rpy="${pi/2} 0 0" />
+    <parent link="base_link" />
+    <child link="rightWheelLink" />
+    <axis xyz="0 0 -1" />
+    <limit effort="10000" velocity="100" />
+    <dynamics friction="0.1" />
+  </joint>
+
+  <link
+    name="frontCasterLink">
+    <inertial>
+      <origin
+        xyz="1.1102E-16 -4.4409E-16 0.095922"
+        rpy="0 0 0" />
+      <mass
+        value="7.8759" />
+      <inertia
+        ixx="0.053362"
+        ixy="-1.0187E-17"
+        ixz="-2.0544E-17"
+        iyy="0.053362"
+        iyz="1.0521E-18"
+        izz="0.046393" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mobile_robot_description/meshes/frontCasterLink.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <!-- Mesh yerine küre: gerçek sarhoş tekerlek gibi küçük eşiklerin üstünden geçsin.
+           Alt noktası mesh'in alt noktasıyla aynı (link z=-0.049). -->
+      <origin xyz="0 0 0.001" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.05" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="frontCasterJoint"
+    type="fixed">
+    <origin
+      xyz="0.5 0 -0.04875"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="frontCasterLink" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="backCasterLink">
+    <inertial>
+      <origin
+        xyz="0 -4.4409E-16 0.095922"
+        rpy="0 0 0" />
+      <mass
+        value="7.8759" />
+      <inertia
+        ixx="0.053362"
+        ixy="-1.5412E-17"
+        ixz="-1.1772E-18"
+        iyy="0.053362"
+        iyz="3.1146E-17"
+        izz="0.046393" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mobile_robot_description/meshes/backCasterLink.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <!-- Mesh yerine küre: gerçek sarhoş tekerlek gibi küçük eşiklerin üstünden geçsin.
+           Alt noktası mesh'in alt noktasıyla aynı (link z=-0.049). -->
+      <origin xyz="0 0 0.001" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.05" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="backCasterJoint"
+    type="fixed">
+    <origin
+      xyz="-0.5 0 -0.04875"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="backCasterLink" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="outerBodyLink">
+    <inertial>
+      <origin
+        xyz="-0.56025 -3.3138E-06 4.754E-05"
+        rpy="0 0 0" />
+      <mass
+        value="65.6" />
+      <inertia
+        ixx="9.0515"
+        ixy="2.6889E-06"
+        ixz="2.3746E-14"
+        iyy="16.608"
+        iyz="-1.9865E-14"
+        izz="23.47" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mobile_robot_description/meshes/outerBodyLink.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.50196 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mobile_robot_description/meshes/outerBodyLink.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="outerBodyJoint"
+    type="fixed">
+    <origin
+      xyz="0.56025 0 0.19001"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="outerBodyLink" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="trayLink">
+    <inertial>
+      <origin
+        xyz="-2.8311E-15 2.2204E-16 -0.054663"
+        rpy="0 0 0" />
+      <mass
+        value="11.9" />
+      <inertia
+        ixx="0.6236"
+        ixy="3.5237E-16"
+        ixz="6.3071E-16"
+        iyy="1.5154"
+        iyz="-1.2715E-15"
+        izz="1.924" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mobile_robot_description/meshes/trayLink.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mobile_robot_description/meshes/trayLink.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="trayJoint"
+    type="prismatic">
+    <origin
+      xyz="0 0 0.41"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="trayLink" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0.25"
+      effort="10000"
+      velocity="2.0" />
+    <dynamics
+      friction="0.01" />
+  </joint>
+
+</robot>

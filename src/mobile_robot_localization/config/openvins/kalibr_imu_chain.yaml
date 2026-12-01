@@ -1,0 +1,39 @@
+%YAML:1.0
+# IMU gürültü modeli. Sim IMU'su: gyro σ=0.003 rad/s, ivme σ=0.02 m/s², 100 Hz.
+# Yoğunluk = σ / sqrt(f). OpenVINS'e gerçek değerin ~2 katını veriyorum (titreşim, model hatası).
+# Gerçek robotta datasheet'teki ya da Allan varyansıyla ölçülen değerler yazılmalı.
+
+imu0:
+  T_i_b:
+    - [1.0, 0.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0, 0.0]
+    - [0.0, 0.0, 1.0, 0.0]
+    - [0.0, 0.0, 0.0, 1.0]
+  accelerometer_noise_density: 0.004
+  accelerometer_random_walk: 0.001
+  gyroscope_noise_density: 0.0006
+  gyroscope_random_walk: 0.00004
+  rostopic: /imu
+  time_offset: 0.0
+  update_rate: 100
+  model: "kalibr"
+  Tw:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+  R_IMUtoGYRO:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+  Ta:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+  R_IMUtoACC:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+  Tg:
+    - [0.0, 0.0, 0.0]
+    - [0.0, 0.0, 0.0]
+    - [0.0, 0.0, 0.0]

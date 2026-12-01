@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>mobile_robot_gazebo</name>
+  <version>2.0.0</version>
+  <description>Gazebo test dünyaları (fabrika, koridor), modeller ve simülasyon launch'ı.</description>
+  <maintainer email="yalcinolgac95@gmail.com">Yalçın OLGAÇ</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>mobile_robot_description</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>xacro</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

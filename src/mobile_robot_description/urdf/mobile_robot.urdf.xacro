@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!--
+  Mobil yük taşıyıcı robot - ana model dosyası
+  Yalçın OLGAÇ
+
+  Kullanım:
+    xacro mobile_robot.urdf.xacro                 (simülasyon, Gazebo pluginleri dahil)
+    xacro mobile_robot.urdf.xacro use_sim:=false  (gerçek robot, sadece kinematik + sensör frame'leri)
+
+  Tekerlek yarıçapı CAD'deki tekerlek mesh'inden ölçüldü (Ø270 mm). Daha önce
+  0.125 kullanıyordum ama mesh 0.135, simde ~%8 mesafe hatası buradan geliyordu.
+  Gerçek robotta tekerleği ölçüp burayı ve wheel_odometry.yaml'ı güncellemek lazım.
+-->
+<robot name="mobile_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="use_sim" default="true"/>
+  <!-- Filoda her robotun Gazebo topic'leri kendi adıyla öneklenir: robot1/scan gibi -->
+  <xacro:arg name="robot_ns" default=""/>
+  <xacro:arg name="ir_rate" default="20"/>
+  <xacro:arg name="lidar_samples" default="720"/>
+  <xacro:arg name="lidar_range" default="20.0"/>
+  <xacro:arg name="lidar_rate" default="10"/>
+  <!-- full: tüm kameralar (tek robot, VIO). fleet: sadece marker için sol IR kamera;
+       10 robotluk filoda her robotun 4 kamerası render edilince sim duruyordu -->
+  <xacro:arg name="sensor_set" default="full"/>
+
+  <xacro:property name="ns" value="${'$(arg robot_ns)' + '/' if '$(arg robot_ns)' else ''}"/>
+  <xacro:property name="ir_rate" value="$(arg ir_rate)"/>
+  <xacro:property name="full_sensors" value="${'$(arg sensor_set)' == 'full'}"/>
+  <xacro:property name="stereo_baseline" value="0.095"/>
+
+  <xacro:property name="wheel_radius" value="0.135"/>
+  <xacro:property name="wheel_width" value="0.06"/>
+  <xacro:property name="wheel_separation" value="0.66247"/>
+  <!-- tekerlek ekseninin base_link'e göre yüksekliği (CAD) -->
+  <xacro:property name="wheel_z" value="0.037"/>
+
+  <xacro:include filename="$(find mobile_robot_description)/urdf/body.xacro"/>
+  <xacro:include filename="$(find mobile_robot_description)/urdf/sensors.xacro"/>
+
+  <xacro:if value="$(arg use_sim)">
+    <xacro:include filename="$(find mobile_robot_description)/urdf/gazebo.xacro"/>
+  </xacro:if>
+
+</robot>

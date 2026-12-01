@@ -1,0 +1,262 @@
+<?xml version="1.0"?>
+<!--
+  Sensör montajları: RGB-D kamera, 2D LiDAR, IMU.
+  Konumlar base_link'e göre. Gazebo sensör tanımları da burada; use_sim:=false
+  olduğunda Gazebo etiketleri zaten URDF parser tarafından yok sayılıyor.
+
+  Gürültü değerlerini datasheet seviyesine çektim. Eskiden IMU gürültüsü 2e-4 ve
+  bias'sız idi, simde her şey çok iyi görünüyordu ama gerçek robotta tutmazdı.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="small_box_link" params="name size mass rgba">
+    <link name="${name}">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${mass}"/>
+        <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+      </inertial>
+      <visual>
+        <geometry><box size="${size}"/></geometry>
+        <material name="${name}_mat"><color rgba="${rgba}"/></material>
+      </visual>
+      <collision>
+        <geometry><box size="${size}"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <!-- Kamera -->
+  <xacro:small_box_link name="camera_link" size="0.05 0.15 0.05" mass="0.1" rgba="0.2 0.2 0.2 1"/>
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="0.725 0 0.240" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+  </joint>
+
+  <!-- Optik frame: z ileri, x sağ, y aşağı (REP-103) -->
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+  </joint>
+
+  <!-- Stereo IR çifti (RealSense D455 geometrisi, 95 mm baz çizgisi).
+       Tek kameralı VIO zemin robotunda ölçeği gözleyemiyor (simde 97 m'de 17 m kaydı),
+       stereo ile ölçek doğrudan ölçülüyor. Sol IR marker tespiti için de kullanılıyor. -->
+  <xacro:macro name="ir_camera_frames" params="side y">
+    <link name="camera_ir_${side}_frame"/>
+    <joint name="camera_ir_${side}_joint" type="fixed">
+      <origin xyz="0 ${y} 0" rpy="0 0 0"/>
+      <parent link="camera_link"/>
+      <child link="camera_ir_${side}_frame"/>
+    </joint>
+    <link name="camera_ir_${side}_optical_frame"/>
+    <joint name="camera_ir_${side}_optical_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+      <parent link="camera_ir_${side}_frame"/>
+      <child link="camera_ir_${side}_optical_frame"/>
+    </joint>
+  </xacro:macro>
+  <xacro:ir_camera_frames side="left" y="${stereo_baseline/2}"/>
+  <xacro:ir_camera_frames side="right" y="${-stereo_baseline/2}"/>
+
+  <!-- LiDAR -->
+  <link name="lidar_link">
+    <inertial>
+      <mass value="0.125"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+    <visual>
+      <geometry><cylinder radius="0.05" length="0.03"/></geometry>
+      <material name="lidar_mat"><color rgba="0.2 0.2 0.2 1"/></material>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.05" length="0.03"/></geometry>
+    </collision>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <origin xyz="0.71 0 0.190" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+  </joint>
+
+  <!-- IMU: dönme merkezine yakın olsun diye tekerlek ekseni üstünde -->
+  <xacro:small_box_link name="imu_link" size="0.02 0.02 0.01" mass="0.05" rgba="0 1 0 1"/>
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+  </joint>
+
+  <!-- ===================== Gazebo sensörleri ===================== -->
+
+  <!-- Odak uzaklığını Gazebo yatay FOV'dan hesaplıyor (80°, 640 px -> fx ≈ 381).
+       Gerçek kamerada değerler kalibrasyondan camera_info ile gelecek. -->
+  <!-- IR kameralar: gri, 87° FOV (fx = 320 / tan(43.5°) ≈ 337) -->
+  <xacro:macro name="ir_camera_sensor" params="side y">
+    <sensor name="ir_${side}" type="camera">
+      <!-- poz camera_link'e göre (gazebo reference) -->
+      <pose>0 ${y} 0 0 0 0</pose>
+      <gz_frame_id>camera_ir_${side}_optical_frame</gz_frame_id>
+      <camera>
+        <horizontal_fov>1.5184364</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>L8</format>
+        </image>
+        <!-- filoda 15 m: marker zaten ~8 m'den uzakta okunmuyor, uzak nesneler çizilmiyor -->
+        <clip><near>0.1</near><far>${60.0 if full_sensors else 15.0}</far></clip>
+        <xacro:unless value="${full_sensors}"><visibility_mask>1</visibility_mask></xacro:unless>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.007</stddev>
+        </noise>
+      </camera>
+      <always_on>1</always_on>
+      <update_rate>${ir_rate}</update_rate>
+      <visualize>false</visualize>
+      <topic>${ns}camera/ir_${side}/image</topic>
+    </sensor>
+  </xacro:macro>
+
+  <gazebo reference="camera_link">
+    <xacro:ir_camera_sensor side="left" y="${stereo_baseline/2}"/>
+  </gazebo>
+
+  <xacro:if value="${full_sensors}">
+  <gazebo reference="camera_link">
+    <xacro:ir_camera_sensor side="right" y="${-stereo_baseline/2}"/>
+
+    <sensor name="rgb_camera" type="camera">
+      <gz_frame_id>camera_optical_frame</gz_frame_id>
+      <camera>
+        <horizontal_fov>1.3962634</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip><near>0.1</near><far>100.0</far></clip>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.007</stddev>
+        </noise>
+      </camera>
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <visualize>false</visualize>
+      <topic>${ns}camera/image</topic>
+    </sensor>
+
+    <sensor name="depth_camera" type="depth_camera">
+      <gz_frame_id>camera_optical_frame</gz_frame_id>
+      <camera>
+        <horizontal_fov>1.3962634</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R_FLOAT32</format>
+        </image>
+        <clip><near>0.2</near><far>8.0</far></clip>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </camera>
+      <always_on>1</always_on>
+      <update_rate>15</update_rate>
+      <visualize>false</visualize>
+      <topic>${ns}camera/depth_image</topic>
+    </sensor>
+  </gazebo>
+  </xacro:if>
+
+  <!-- Endüstriyel 2D emniyet lidarı seviyesinde: 0.5° çözünürlük, 20 m.
+       Gerçek lidara göre lidar_samples / lidar_range argümanlarıyla değiştir. -->
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>$(arg lidar_samples)</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159265</min_angle>
+            <max_angle>3.14159265</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </vertical>
+        </scan>
+        <!-- yatay lidar zemini zaten görmüyor; zemin parçalarını hiç çizdirme -->
+        <visibility_mask>1</visibility_mask>
+        <range>
+          <min>0.10</min>
+          <max>$(arg lidar_range)</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.015</stddev>
+        </noise>
+      </lidar>
+      <always_on>1</always_on>
+      <update_rate>$(arg lidar_rate)</update_rate>
+      <visualize>false</visualize>
+      <topic>${ns}scan</topic>
+    </sensor>
+  </gazebo>
+
+  <!-- MEMS IMU (BMI088 / ICM-42688 sınıfı). Jiroskopa sabit + yavaş değişen
+       bias koydum ki odom_preprocessor'daki duruş kalibrasyonu simde de test edilsin. -->
+  <xacro:macro name="gyro_noise">
+    <noise type="gaussian">
+      <mean>0.0</mean>
+      <stddev>0.003</stddev>
+      <bias_mean>0.004</bias_mean>
+      <bias_stddev>0.002</bias_stddev>
+      <dynamic_bias_stddev>0.0003</dynamic_bias_stddev>
+      <dynamic_bias_correlation_time>300</dynamic_bias_correlation_time>
+    </noise>
+  </xacro:macro>
+  <xacro:macro name="accel_noise">
+    <noise type="gaussian">
+      <mean>0.0</mean>
+      <stddev>0.02</stddev>
+      <bias_mean>0.05</bias_mean>
+      <bias_stddev>0.02</bias_stddev>
+    </noise>
+  </xacro:macro>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <gz_frame_id>imu_link</gz_frame_id>
+      <always_on>1</always_on>
+      <update_rate>100</update_rate>
+      <topic>${ns}imu</topic>
+      <imu>
+        <angular_velocity>
+          <x><xacro:gyro_noise/></x>
+          <y><xacro:gyro_noise/></y>
+          <z><xacro:gyro_noise/></z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><xacro:accel_noise/></x>
+          <y><xacro:accel_noise/></y>
+          <z><xacro:accel_noise/></z>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+  </gazebo>
+
+</robot>

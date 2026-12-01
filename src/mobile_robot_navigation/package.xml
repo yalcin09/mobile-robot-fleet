@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>mobile_robot_navigation</name>
+  <version>2.0.0</version>
+  <description>Nav2 parametreleri ve navigasyon launch'ı.</description>
+  <maintainer email="yalcinolgac95@gmail.com">Yalçın OLGAÇ</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>depth_image_proc</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

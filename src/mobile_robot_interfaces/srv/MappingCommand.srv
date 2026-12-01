@@ -1,0 +1,7 @@
+# command: start | save | stop
+string command
+string robot
+string map_name
+---
+bool ok
+string message

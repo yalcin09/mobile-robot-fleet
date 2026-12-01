@@ -1,0 +1,12 @@
+# Robotu gönder. node doluysa o düğüme (istasyon/şerit); boşsa (x, y, yaw) noktasına.
+# Noktaya giderken robot yol ağında en yakın düğüme kadar gider, son kısmı düz yaklaşır.
+# action: RouteCommand.ACTION_*
+string robot
+string node
+float64 x
+float64 y
+float64 yaw            # NaN = varışta serbest
+uint8 action
+---
+bool ok
+string message

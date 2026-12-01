@@ -1,0 +1,32 @@
+# rtabmap icp_odometry, 2D lidar ile scan matching odometrisi.
+# Tekerlek kaymasından bağımsız ikinci bir hız kaynağı olarak kullanıyorum.
+# rtabmap parametreleri string olarak verilmek zorunda.
+
+icp_odometry:
+  ros__parameters:
+    frame_id: base_footprint
+    odom_frame_id: odom_icp
+    publish_tf: false
+    wait_for_transform: 0.2
+    expected_update_rate: 15.0
+    deskewing: false
+    Odom/Strategy: "0"                 # frame-to-map
+    Odom/ResetCountdown: "1"           # kaybolursa hemen yeniden başla
+    Odom/ScanKeyFrameThr: "0.6"
+    OdomF2M/ScanSubtractRadius: "0.05"
+    OdomF2M/ScanMaxSize: "5000"
+    Reg/Strategy: "1"                  # ICP
+    Reg/Force3DoF: "true"
+    scan_voxel_size: 0.05
+    scan_range_min: 0.2
+    scan_range_max: 18.0
+    scan_normal_k: 5
+    Icp/MaxCorrespondenceDistance: "0.15"
+    Icp/Iterations: "30"
+    Icp/Epsilon: "0.001"
+    Icp/CorrespondenceRatio: "0.25"
+    Icp/PointToPlane: "true"
+    Icp/PointToPlaneRadius: "0"
+    Icp/PointToPlaneMinComplexity: "0.04"
+    Icp/MaxTranslation: "0.4"
+    Icp/MaxRotation: "0.6"

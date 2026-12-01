@@ -1,0 +1,13 @@
+# Seçili robota operatör komutu (arayüzdeki robot panelinden).
+#   pause            : görevi duraklat, robot bulunduğu yerde durur (yolu tutmaya devam eder)
+#   resume           : kaldığı yerden devam
+#   cancel           : görevi iptal et; robot boşa çıkar (yüklüyse yükü üstünde kalır)
+#   pick   data=İST  : İST'deki yükü al (görevsiz, elle)
+#   drop   data=İST  : üstündeki yükü İST'ye bırak
+#   assign data="AL,BIRAK" : bu robota doğrudan görev ver
+string robot
+string command
+string data
+---
+bool ok
+string message

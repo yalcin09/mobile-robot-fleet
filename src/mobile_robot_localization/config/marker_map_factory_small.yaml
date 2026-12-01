@@ -1,0 +1,110 @@
+# Marker haritası. scripts/build_factory_small.py üretiyor.
+# position: marker merkezi [x, y, z] (map)
+# orientation: marker gövde çerçevesi [qx, qy, qz, qw], x ekseni = yüzey normali
+# size: siyah karenin kenarı (m)
+
+markers:
+  - id: 0   # kolon (4,2) bati yuzu
+    position: [3.7970, 2.0000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 1   # kolon (4,-4.5) bati yuzu
+    position: [3.7970, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 2   # kolon (12,2) bati yuzu
+    position: [11.7970, 2.0000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 3   # kolon (12,-4.5) bati yuzu
+    position: [11.7970, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 4   # kolon (20,2) bati yuzu
+    position: [19.7970, 2.0000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 5   # kolon (20,-4.5) bati yuzu
+    position: [19.7970, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 6   # kolon (4,2) dogu yuzu
+    position: [4.2030, 2.0000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 7   # kolon (4,-4.5) dogu yuzu
+    position: [4.2030, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 8   # kolon (12,2) dogu yuzu
+    position: [12.2030, 2.0000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 9   # kolon (12,-4.5) dogu yuzu
+    position: [12.2030, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 10   # kolon (20,2) dogu yuzu
+    position: [20.2030, 2.0000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 11   # kolon (20,-4.5) dogu yuzu
+    position: [20.2030, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 12   # dogu duvari
+    position: [26.9970, -1.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 13   # dogu duvari
+    position: [26.9970, 1.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 14   # bati duvari
+    position: [-2.9970, -1.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 15   # bati duvari
+    position: [-2.9970, 1.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 16   # AKTARMA-1 onu
+    position: [23.5000, -6.8500, 0.750]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 17   # AKTARMA-2 onu
+    position: [1.5000, -6.8500, 0.750]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 18   # RAF-1 panosu
+    position: [2.0000, 6.9350, 0.550]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 19   # RAF-2 panosu
+    position: [9.5000, 6.9350, 0.550]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 20   # RAF-3 panosu
+    position: [17.0000, 6.9350, 0.550]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 21   # SARJ-1 ünitesi
+    position: [6.5000, -7.4470, 0.350]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 22   # SARJ-2 ünitesi
+    position: [8.5000, -7.4470, 0.350]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 23   # PARK-1 duvarı
+    position: [13.5000, -8.9970, 0.550]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 24   # PARK-2 duvarı
+    position: [15.5000, -8.9970, 0.550]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 25   # PARK-3 duvarı
+    position: [17.5000, -8.9970, 0.550]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3

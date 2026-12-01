@@ -1,0 +1,230 @@
+# Marker haritası. scripts/build_factory_large.py üretiyor.
+# position: marker merkezi [x, y, z] (map)
+# orientation: marker gövde çerçevesi [qx, qy, qz, qw], x ekseni = yüzey normali
+# size: siyah karenin kenarı (m)
+
+markers:
+  - id: 0   # koridor ağzı kuzey
+    position: [39.9970, 1.6000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 1   # koridor ağzı güney
+    position: [39.9970, -1.6000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 2   # oda içi koridor ağzı kuzey
+    position: [46.0030, 1.6000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 3   # oda içi koridor ağzı güney
+    position: [46.0030, -1.6000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 4   # oda doğu duvarı
+    position: [63.9970, 2.0000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 5   # oda doğu duvarı
+    position: [63.9970, -2.0000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 6   # kolon (-36,4.5) bati
+    position: [-36.2530, 4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 7   # kolon (-28,4.5) bati
+    position: [-28.2530, 4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 8   # kolon (-20,4.5) bati
+    position: [-20.2530, 4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 9   # kolon (-12,4.5) bati
+    position: [-12.2530, 4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 10   # kolon (-4,4.5) bati
+    position: [-4.2530, 4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 11   # kolon (4,4.5) bati
+    position: [3.7470, 4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 12   # kolon (12,4.5) bati
+    position: [11.7470, 4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 13   # kolon (20,4.5) bati
+    position: [19.7470, 4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 14   # kolon (28,4.5) bati
+    position: [27.7470, 4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 15   # kolon (36,4.5) bati
+    position: [35.7470, 4.5000, 0.550]
+    orientation: [0.0, 0.0, 1.000000, 0.000000]
+    size: 0.3
+  - id: 16   # kolon (-36,-4.5) dogu
+    position: [-35.7470, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 17   # kolon (-28,-4.5) dogu
+    position: [-27.7470, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 18   # kolon (-20,-4.5) dogu
+    position: [-19.7470, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 19   # kolon (-12,-4.5) dogu
+    position: [-11.7470, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 20   # kolon (-4,-4.5) dogu
+    position: [-3.7470, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 21   # kolon (4,-4.5) dogu
+    position: [4.2530, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 22   # kolon (12,-4.5) dogu
+    position: [12.2530, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 23   # kolon (20,-4.5) dogu
+    position: [20.2530, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 24   # kolon (28,-4.5) dogu
+    position: [28.2530, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 25   # kolon (36,-4.5) dogu
+    position: [36.2530, -4.5000, 0.550]
+    orientation: [0.0, 0.0, 0.000000, 1.000000]
+    size: 0.3
+  - id: 26   # DEPO-1 panosu
+    position: [-32.0000, 9.3000, 0.330]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 27   # DEPO-2 panosu
+    position: [-24.0000, 9.3000, 0.330]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 28   # DEPO-3 panosu
+    position: [-16.0000, 9.3000, 0.330]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 29   # DEPO-4 panosu
+    position: [-8.0000, 9.3000, 0.330]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 30   # SEVK-1 panosu
+    position: [10.0000, 9.3000, 0.330]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 31   # SEVK-2 panosu
+    position: [18.0000, 9.3000, 0.330]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 32   # SEVK-3 panosu
+    position: [26.0000, 9.3000, 0.330]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 33   # SEVK-4 panosu
+    position: [34.0000, 9.3000, 0.330]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 34   # URETIM-1 panosu
+    position: [10.0000, -9.2000, 0.330]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 35   # URETIM-2 panosu
+    position: [18.0000, -9.2000, 0.330]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 36   # URETIM-3 panosu
+    position: [26.0000, -9.2000, 0.330]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 37   # URETIM-4 panosu
+    position: [34.0000, -9.2000, 0.330]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 38   # KABUL-1 panosu
+    position: [-32.0000, -9.3000, 0.330]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 39   # KABUL-2 panosu
+    position: [-24.0000, -9.3000, 0.330]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 40   # SARJ-1 ünitesi
+    position: [-18.0000, -7.4470, 0.350]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 41   # SARJ-2 ünitesi
+    position: [-15.0000, -7.4470, 0.350]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 42   # PARK-1 panosu
+    position: [-10.0000, -8.2200, 0.600]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 43   # PARK-2 panosu
+    position: [-8.0000, -8.2200, 0.600]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 44   # PARK-3 panosu
+    position: [-6.0000, -8.2200, 0.600]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 45   # PARK-4 panosu
+    position: [-1.0000, -8.2200, 0.600]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 46   # PARK-5 panosu
+    position: [-2.0000, 8.2200, 0.600]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 47   # PARK-6 panosu
+    position: [0.0000, 8.2200, 0.600]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 48   # PARK-7 panosu
+    position: [2.0000, 8.2200, 0.600]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 49   # PARK-8 panosu
+    position: [52.0000, -8.2200, 0.600]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 50   # PARK-9 panosu
+    position: [54.0000, -8.2200, 0.600]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 51   # PARK-10 panosu
+    position: [56.0000, -8.2200, 0.600]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 52   # SARJ-3 ünitesi
+    position: [60.0000, -7.4470, 0.350]
+    orientation: [0.0, 0.0, 0.707107, 0.707107]
+    size: 0.3
+  - id: 53   # YEDEK-1 panosu
+    position: [52.0000, 8.3000, 0.330]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 54   # YEDEK-2 panosu
+    position: [56.0000, 8.3000, 0.330]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3
+  - id: 55   # KALITE-1 panosu
+    position: [60.0000, 8.3000, 0.330]
+    orientation: [0.0, 0.0, -0.707107, 0.707107]
+    size: 0.3

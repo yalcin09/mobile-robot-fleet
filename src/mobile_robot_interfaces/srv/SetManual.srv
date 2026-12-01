@@ -1,0 +1,7 @@
+# Robotu manuel kontrole al / bırak. Manuel moddayken filo görev atamaz,
+# hareket komutları fleet/manual_cmd (Twist) topic'inden gelir.
+string robot
+bool enable
+---
+bool ok
+string message

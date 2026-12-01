@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="aruco_7">
+    <static>true</static>
+    <!-- Model x ekseni marker yüzeyinin normali, levha x=0 düzleminde.
+         Duvara koyarken yaw = marker'ın baktığı yön. -->
+    <link name="link">
+      <visual name="plate">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.004 0.3750 0.3750</size></box></geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr><metal>
+            <albedo_map>model://aruco_7/materials/textures/aruco_7.png</albedo_map>
+            <roughness>0.9</roughness>
+            <metalness>0.0</metalness>
+          </metal></pbr>
+        </material>
+      </visual>
+      <collision name="col">
+        <geometry><box><size>0.004 0.3750 0.3750</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

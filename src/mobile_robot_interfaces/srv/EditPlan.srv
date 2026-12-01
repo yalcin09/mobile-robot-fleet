@@ -1,0 +1,13 @@
+# Yol planı düzenleme (arayüzdeki editör).
+#   get                       : mevcut planı YAML olarak döndür
+#   apply   data=<YAML>       : planı tümden değiştir (çizilen yeni plan)
+#   load    data=<dosya>      : dosyadan yükle        save data=<dosya> : dosyaya kaydet
+#   close_edge / open_edge    data="a,b"   (yolu geçici kapat / aç)
+#   close_node / open_node    data="ad"
+# Değişiklikten sonra etkilenen robotların rotası yeniden hesaplanıyor.
+string command
+string data
+---
+bool ok
+string message
+string plan_yaml
